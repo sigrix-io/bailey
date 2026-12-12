@@ -4,9 +4,10 @@
 #   playwright install chromium
 #
 # and ffmpeg on the PATH. The recorder is Pageant (sigrix-io/pageant), with its record extra:
-# Playwright and the voice, at the versions it pins. Pinned at a commit of its main until its
-# first release is on PyPI: one that ships the lesson format's schemas, which the lessons' pages
-# and their path are held to (tests/test_lesson_pages.py). The lessons were last recorded with an
-# earlier commit, and this one records them the same way: its recorder and its record extra's
-# versions are unchanged.
-pageant[record] @ git+https://github.com/sigrix-io/pageant.git@ce1099071da986f0808ebaba00d4180be26143f9
+# Playwright and the voice, at the versions it pins. Pinned at its first release on PyPI, which
+# ships the lesson format's schemas the lessons' pages and their path are held to
+# (tests/test_lesson_pages.py). The lessons were last recorded with an earlier commit
+# (ce10990), and a lesson recorded again on this release will not match its published video
+# frame for frame: 0.1.0 speaks with Kokoro's half-precision model file, so a line may run a
+# few tenths of a second longer, and pins Playwright 1.65.2 rather than 1.63.0.
+pageant[record]==0.1.0

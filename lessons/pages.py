@@ -121,5 +121,6 @@ PRODUCT = Product(
     all_lessons=f"{DEFAULT_SITE}/learn/tag/{TAG}",
     # What every lesson says wherever it is published (lessons/README.md); its page says the rest.
     scripted="Filmed in Bailey itself, on a scripted model: the AI's answers are written in advance.",
-    tags=("Bailey", "Sigrix", "AI assistant", "open source AI", "local AI", "AI agents", "tutorial"),
+    # One word each, as Pageant 0.1.0 holds YouTube tags to.
+    tags=("Bailey", "Sigrix", "AIassistant", "opensourceAI", "localAI", "AIagents", "tutorial"),
 )
