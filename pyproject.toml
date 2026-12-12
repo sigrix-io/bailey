@@ -49,12 +49,12 @@ dependencies = [
     "uvicorn>=0.54",
     "keyring>=25.7",
     "cryptography>=45",
-    "pydantic-ai-slim[anthropic,openai,mcp]==2.68.0",
-    "anthropic==2.8.0",
-    "openai==3.51.0",
-    "fastmcp-slim==4.2.0",
+    "pydantic-ai-slim[anthropic,openai,mcp]==2.80.0",
+    "anthropic==2.18.0",
+    "openai==3.66.0",
+    "fastmcp-slim==4.2.7",
     "mcp==2.3.0",
-    "markitdown[pdf,docx]==0.1.9",
+    "markitdown[pdf,docx]==0.1.10",
     "fastembed==0.9.1",
     "onnxruntime==1.32.0",
     "numpy==2.5.4; python_version >= '3.12'",
@@ -75,7 +75,7 @@ dev = [
     "httpx2>=2.16",
     # The runner an app's environment gets, and what its execution layer imports, so the
     # tests run a real runner. Never a dependency of Bailey itself (bailey.apps).
-    "sigrix-runtime==0.4.0",
+    "sigrix-runtime==0.5.0",
     "pyyaml>=6.0",
     "python-dotenv>=1.2",
 ]
