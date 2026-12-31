@@ -1,9 +1,9 @@
 # Contributing
 
-Thanks for looking. Bailey's first release is a single command, `bailey doctor`;
-the assistant itself is being built toward 0.1, and its frame (the local server,
-the page, settings and keys, chat with assistants and their skills, their
-tools and their documents) is on `main`.
+Thanks for looking. Bailey is an open-source AI assistant that runs ready-made
+solutions: on your own machine, with your own AI key. 0.1 is the app, without the
+store: a solution installs from a file, a ZIP or a folder, and does its job on
+your computer. Signing in, the store and updates arrive in 0.2.
 
 ## What fits now
 
@@ -12,8 +12,8 @@ tools and their documents) is on `main`.
   what was actually there.
 - A clearer sentence when a check fails. Say what is missing and what to do;
   never guess at a cause the check did not see.
-- The app's frame on a system or browser where it misbehaves. Say which, and
-  what you saw.
+- The app on a system or browser where it misbehaves. Say which, and what you
+  saw.
 
 ## What does not
 
