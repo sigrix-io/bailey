@@ -28,6 +28,11 @@ updates:
       python-dependencies:
         patterns:
           - "*"
+    ignore:
+      # Held below 1.0 until it has a wheel for glibc 2.28 (pyproject.toml): widening the
+      # bound would turn the group's wheel check red. Goes when that constraint goes.
+      - dependency-name: "caio"
+        versions: [">=1"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
