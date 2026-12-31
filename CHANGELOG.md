@@ -6,6 +6,11 @@ described in `VERSIONING.md`.
 
 ## [Unreleased]
 
+## [0.1.4] — 2026-12-31
+
+A fix release. On Linux with glibc older than 2.34, installing Bailey tried to compile one of
+the packages it brings in, and failed without Rust. It installs there again.
+
 ### Changed
 
 - The release waits up to twenty minutes, not ten, for PyPI's index to serve the version it
@@ -19,8 +24,7 @@ described in `VERSIONING.md`.
 - `uvx`, `pipx` and `pip` install Bailey again on Linux with glibc 2.28 to 2.33, such as Ubuntu
   20.04, Debian 11 or RHEL 8. `caio` 1.0, which FastMCP's client brings in, has no wheel for them,
   so there an install tried to compile it and failed without Rust. On Linux, Bailey now holds it
-  below 1.0. The published 0.1.3 still picks 1.0: until the next release,
-  `uvx --with "caio<1" bailey` starts it.
+  below 1.0.
 
 ## [0.1.3] — 2026-11-07
 
