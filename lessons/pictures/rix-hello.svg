@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="dark" width="400" height="400" viewBox="0 0 400 400"><style><![CDATA[
+
+.rix {
+  display: block;
+  flex: none;
+  overflow: visible;
+  --rix-festive: #E5484D;
+  --rix-rim: #D6D9E1;
+  --rix-paper: #B7BCC8;
+  --rix-shadow: #0E1320;
+  --rix-shadow-o: 0.1;
+}
+
+[data-theme="dark"] .rix {
+  --rix-rim: transparent;
+  --rix-paper: #FFFFFF;
+  --rix-shadow: #000000;
+  --rix-shadow-o: 0.5;
+}
+
+.rix--red {
+  --rix-festive: #E5484D;
+}
+
+.rix--crimson {
+  --rix-festive: #DC2C50;
+}
+
+.rix--soft {
+  --rix-festive: #F47B7B;
+}
+
+.rix--white {
+  --rix-festive: #FFFFFF;
+}
+
+.rix .rix-f {
+  fill: var(--rix-festive);
+}
+
+.rix .rix-fs {
+  stroke: var(--rix-festive);
+}
+
+.rix .rix-rim {
+  stroke: var(--rix-rim);
+}
+
+.rix .rix-paper {
+  fill: var(--rix-paper);
+}
+
+.rix .rix-shadow {
+  fill: var(--rix-shadow);
+  opacity: var(--rix-shadow-o);
+}
+
+.rix .rix-glow {
+  opacity: 0.25;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rix--idle .rix-bob {
+    transform-box: view-box;
+    transform-origin: 100px 170px;
+    animation: rix-bob 1.7s ease-in-out infinite alternate;
+  }
+
+  .rix--idle .rix-sway {
+    transform-box: view-box;
+    transform-origin: 101px 74px;
+    animation: rix-sway 1.3s ease-in-out infinite alternate;
+  }
+
+  .rix--idle .rix-pom {
+    transform-box: view-box;
+    transform-origin: 152px 47px;
+    animation: rix-pom 1.3s ease-in-out infinite alternate;
+  }
+
+  .rix--idle .rix-glow {
+    transform-box: view-box;
+    transform-origin: 100px 128px;
+    animation: rix-glow 1.3s ease-in-out infinite alternate;
+  }
+
+  .rix--idle .rix-blink {
+    transform-box: view-box;
+    transform-origin: 100px 115.5px;
+    animation: rix-blink 4.6s infinite;
+  }
+
+  .rix--idle .rix-bulb-a {
+    animation: rix-bulb 1.3s ease-in-out infinite alternate;
+  }
+
+  .rix--idle .rix-bulb-b {
+    animation: rix-bulb 1.3s ease-in-out infinite alternate-reverse;
+  }
+
+  @keyframes rix-bob {
+    to {
+      transform: translateY(-2px) scale(1, 1.02);
+    }
+  }
+
+  @keyframes rix-sway {
+    from {
+      transform: rotate(-4deg);
+    }
+
+    to {
+      transform: rotate(4deg);
+    }
+  }
+
+  @keyframes rix-pom {
+    from {
+      transform: rotate(-9deg);
+    }
+
+    to {
+      transform: rotate(12deg);
+    }
+  }
+
+  @keyframes rix-glow {
+    from {
+      opacity: 0.18;
+      transform: scale(1);
+    }
+
+    to {
+      opacity: 0.42;
+      transform: scale(1.3);
+    }
+  }
+
+  @keyframes rix-blink {
+    0%,
+    93%,
+    100% {
+      transform: scale(1, 1);
+    }
+
+    95% {
+      transform: scale(1, 0.1);
+    }
+  }
+
+  @keyframes rix-bulb {
+    from {
+      opacity: 1;
+    }
+
+    to {
+      opacity: 0.4;
+    }
+  }
+}
+]]></style><svg class="rix rix--red" viewBox="0 0 200 200" width="400" height="400" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="rix-body-lesson-hello" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6B78FF"/><stop offset="1" stop-color="#2A33C4"/></linearGradient>
+    <clipPath id="rix-cone-lesson-hello"><path d="M78 72L108 16L124 72Z"/></clipPath>
+  </defs>
+  <ellipse class="rix-shadow" cx="100" cy="184" rx="46" ry="5"/>
+  <rect x="68" y="160" width="22" height="20" rx="9" fill="#2A33C4"/>
+  <rect x="110" y="160" width="22" height="20" rx="9" fill="#2A33C4"/>
+  <g class="rix-bob">
+    <g class="rix-sway">
+      <path d="M89 74C89 61 81 58 81 47" fill="none" stroke="#6B78FF" stroke-width="6" stroke-linecap="round"/>
+      <path d="M113 74C113 61 105 58 105 47" fill="none" stroke="#6B78FF" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="81" cy="45" r="6.5" fill="#6B78FF"/>
+      <circle cx="105" cy="45" r="6.5" fill="#6B78FF"/>
+    </g>
+    <rect x="50" y="70" width="100" height="100" rx="26" fill="url(#rix-body-lesson-hello)"/>
+    <rect x="51" y="71" width="98" height="98" rx="25" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.5"/>
+    <g class="rix-blink">
+    </g>
+    <g fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"><path d="M79 119Q86 107 93 119"/><path d="M107 119Q114 107 121 119"/></g>
+    <path d="M92 133Q100 141 108 133" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg></svg>

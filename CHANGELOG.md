@@ -6,6 +6,13 @@ described in `VERSIONING.md`.
 
 ## [Unreleased]
 
+### Changed
+
+- The four lessons are recorded again, on 0.1.3: the page is drawn larger and the camera moves in on
+  what is spoken about, and each opens on what it covers and ends on the command that starts Bailey.
+  Lesson 1 also opens the passage an answer cites.
+  Only a recording's Bailey lets its page draw a card's picture; the shipped policy is unchanged.
+
 ## [0.1.4] — 2026-12-31
 
 A fix release. On Linux with glibc older than 2.34, installing Bailey tried to compile one of

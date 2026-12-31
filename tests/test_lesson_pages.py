@@ -139,7 +139,7 @@ def test_a_page_is_written_as_the_import_reads_it(tmp_path: Path, pages: ModuleT
         "category": "tutorials",
         "tags": ["bailey", "video"],
         "body_markdown": pages.FIRST_SOLUTION.body,
-        "youtube_url": "https://www.youtube.com/watch?v=OWB-Dw8namc",
+        "youtube_url": "https://www.youtube.com/watch?v=ExnsdT0_IV0",
     }
 
 
