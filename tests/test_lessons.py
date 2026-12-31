@@ -187,3 +187,18 @@ def test_what_the_hook_reads_is_what_bailey_prints_as_it_starts(scripted: Module
             assert page.status == 200
     finally:
         running.stop()
+
+
+def test_only_a_recordings_bailey_lets_its_page_draw_a_cards_picture(scripted: ModuleType) -> None:
+    from bailey import server
+
+    recorded = dict(scripted.allow_card_pictures(server.SECURITY_HEADERS))
+    shipped = dict(server.SECURITY_HEADERS)
+
+    assert b"img-src 'self';" in shipped[b"content-security-policy"], "Bailey's own policy is not loosened"
+    assert recorded.pop(b"content-security-policy") == shipped.pop(b"content-security-policy").replace(
+        b"img-src 'self'", b"img-src 'self' data:"
+    )
+    assert recorded == shipped, "and nothing else changes"
+    with pytest.raises(RuntimeError, match="img-src"):
+        scripted.allow_card_pictures(((b"content-security-policy", b"default-src 'none'"),))

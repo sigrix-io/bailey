@@ -8,7 +8,7 @@ folder of the lesson's own, `lessons/out/<lesson>/`:
 
 | File | What it is |
 | --- | --- |
-| `video.mp4` | the video: 1080p, 30 fps, H.264 and AAC, with its chapters as markers desktop players show |
+| `video.mp4` | the video: 1080p, 60 fps, H.264 and AAC, with its chapters as markers desktop players show |
 | `cover.jpg` | its poster, which is the title card |
 | `captions.vtt` | its captions: every line spoken, including those over a card |
 | `chapters.vtt` | its chapters, for a web page's video player |
@@ -43,7 +43,9 @@ playwright install chromium
 pageant record lessons/first_solution.py
 ```
 
-and the same for any other lesson's file. Each takes three or four minutes, and writes its folder into `lessons/out/`, which git ignores. `--out` names
+and the same for any other lesson's file. `--youtube` records the lesson's YouTube cut instead, into
+`lessons/out/youtube/`: no captions in the picture, since YouTube shows `captions.vtt` itself, and a `thumbnail.jpg`
+where the lesson names its `thumbnail`. Each takes three or four minutes, and writes its folder into `lessons/out/`, which git ignores. `--out` names
 another folder, `--chromium` (or `PAGEANT_CHROMIUM`) a Chromium already installed, and
 `--keep-work` keeps the frames, the audio and Bailey's data folder for a look afterwards.
 
@@ -103,6 +105,11 @@ Copy the lesson nearest to the new one. Its parts:
 - `run`, the steps, through Pageant's `Studio`: `say(key)` shows a caption and speaks
   it, holding until the voice ends; `voice(key)` speaks over a card; `spot(locator)` dims the
   page around one part of it; `click`, `type`, `chapter`, `card`, `quiet` and `sleep`.
+
+`first_solution.py` is the one to copy: `scripted_bailey.STUDIO` gives it the camera that moves in on a spotlight,
+music of its own and Rix, Sigrix's mascot, on its cards (`lessons/pictures/`); it opens on what the lesson covers, and
+ends on a recap and the command that starts Bailey. A card's picture is a `data:` address, which Bailey's content
+security policy refuses, so the recording's Bailey, and no other, allows one (`allow_card_pictures`).
 
 A chapter starts at each `chapter(title)`. YouTube shows chapters only when the first starts at
 0:00 and none is shorter than ten seconds, so the first is moved to 0:00 and a shorter one runs

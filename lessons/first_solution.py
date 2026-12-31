@@ -25,44 +25,43 @@ EMAIL = (
     "Customer email:\nHello, the novel I ordered arrived last week, but I did not enjoy it. Can I send it back?\nAnnie"
 )
 
+#: What the opening card says the lesson covers, one point a chapter, each up as the voice names it.
+LEARN = ["Choose your AI", "Install a solution", "Give it your documents", "Get an answer you can check"]
+#: What the closing card ticks off before the end card.
+RECAP = ["The AI you choose", "Your own documents", "Answers with their source"]
+
 #: Everything the lesson says, in one place: the caption shown, and what the voice says where the
 #: caption's spelling would be misread (the voice spells out "ZIP"). A translation is this table.
 NARRATION = {
-    "title": {"text": "Bailey, lesson one: your first solution."},
-    "nav": {
-        "text": "Bailey runs on your computer and opens in your browser. "
-        "It has three places: Chat, Assistants and Settings."
+    "learn": {
+        "text": "Bailey, lesson one. Choose your AI, install a solution, give it your documents, and get an "
+        "answer you can check."
     },
-    "setup": {"text": "Before the first chat, it needs to know which AI to use."},
-    "provider": {"text": "Pick a provider: Anthropic, OpenAI, or a server of your own, local models included."},
-    "key": {"text": "Paste your key. It stays on this computer: in the keychain, or in an encrypted file."},
+    "nav": {"text": "Bailey is a free, open-source AI assistant that runs on your computer."},
+    "provider": {"text": "First, choose its AI: Anthropic, OpenAI, or a local model."},
+    "key": {"text": "Paste your key. It stays on this computer, in the keychain or an encrypted file."},
     "install": {
         "text": "A solution is a ready-made package for one job. Install one from a ZIP file or a folder.",
         "spoken": "A solution is a ready-made package for one job. Install one from a zip file, or a folder.",
     },
     "screen": {
-        "text": "Before anything is written, Bailey tells you what the package does…",
-        "spoken": "Before anything is written, Bailey tells you what the package does:",
+        "text": "Before anything is written, Bailey shows you the keys it needs…",
+        "spoken": "Before anything is written, Bailey shows you the keys it needs,",
     },
-    "keys": {
-        "text": "…which keys it needs, and what reads them…",
-        "spoken": "which keys it needs, and what reads them,",
-    },
-    "docs": {"text": "…the documents it asks you for…", "spoken": "the documents it asks you for,"},
+    "docs": {"text": "…the documents it asks for…", "spoken": "the documents it asks for,"},
     "skills": {"text": "…and the skills it brings.", "spoken": "and the skills it brings."},
-    "unverified": {"text": "It came from a file, so it is marked Unverified: nobody has checked it yet."},
-    "installed": {"text": "Installed. Each assistant keeps its skills, documents and tools in one place."},
-    "samples": {"text": "It asks for the shop's policies and FAQ. Try it on the made-up samples first."},
+    "unverified": {"text": "It came from a file, so it's marked Unverified: nobody has checked it yet."},
+    "installed": {"text": "One click, and it's installed."},
+    "samples": {"text": "This one answers a shop's email, so give it the shop's policies and FAQ."},
     "indexed": {"text": "Your documents are indexed here, on your computer."},
-    "job": {"text": "Now give it a real job: a customer's email."},
-    "skill": {"text": "It loads the skill this job needs, then answers from your documents."},
-    "meta": {"text": "Under the answer: the skill it used, and what the answer cost on your own key."},
-    "cite": {"text": "Every claim points to the passage it came from in your documents."},
-    "open": {"text": "Open one to check it."},
-    "end": {
-        "text": "That's lesson one. Next: tools that ask before they act, apps, "
-        "and checking a solution from your terminal."
-    },
+    "job": {"text": "Now a real job: a customer wants to return a book."},
+    "skill": {"text": "It loads the skill it needs, and answers from the documents."},
+    "answer": {"text": "Thirty days, a prepaid label, a refund in five business days: all from the shop's policy."},
+    "cite": {"text": "Don't take its word for it. Open the source."},
+    "passage": {"text": "There is the passage it came from."},
+    "meta": {"text": "And the cost, on your own key: less than a cent."},
+    "recap": {"text": "The AI you choose, your own documents, and answers with their source."},
+    "end": {"text": "Start yours with one command: uvx bailey. Next, lesson two: tools that ask before they act."},
 }
 
 #: The scripted answer to the email: the solution's own example, citing the passage it rests on.
@@ -102,16 +101,17 @@ async def run(s: Studio) -> None:
     def view(name: str) -> str:
         return f'.nav-item[data-view="{name}"]'
 
-    await s.sleep(600)
-    await s.voice("title", 300)
-    await s.card(None, 700)
+    await s.sleep(400)
+    await s.tell(
+        {**LESSON.title, "points": LEARN},
+        "learn",
+        500,
+        ["Choose your AI", "install a solution", "give it your documents", "get an answer"],
+    )
+    await s.card(None, 600)
 
-    await s.chapter("Finding your way")
-    await s.spot(page.locator("#nav"), 6)
-    await s.say("nav")
-    await s.spot(page.locator("#setup-needed"), 6)
-    await s.say("setup")
-    await s.spot(None)
+    await s.chapter("Meet Bailey")
+    await s.say("nav", 3600)
     await s.click(page.locator("#open-settings"))
 
     await s.chapter("1 · Choose your AI")
@@ -121,14 +121,13 @@ async def run(s: Studio) -> None:
     await s.click(page.locator("#provider-form button[type=submit]"))
     await page.locator("#key-card").wait_for(state="visible")
     await s.spot(page.locator("#key-card"), 8)
-    await s.say("key", 1800)
+    await s.say("key", 900)
     await s.click(page.locator("#key"))
-    await s.type(page.locator("#key"), "a-made-up-key-for-the-recording", 18)
+    await s.type(page.locator("#key"), "a-made-up-key-for-the-recording", 16)
     await s.click(page.locator("#key-form button[type=submit]"))
     await page.wait_for_function("() => document.querySelector('#key-status').textContent.trim().length > 0")
-    await s.sleep(1600)
+    await s.sleep(900)
     await s.spot(None)
-    await s.quiet()
 
     await s.chapter("2 · Install a solution")
     await s.click(page.locator(view("assistants")))
@@ -138,15 +137,12 @@ async def run(s: Studio) -> None:
         await s.click(page.locator("label[for=install-zip]"))
     await (await chosen.value).set_files(zipped(SOLUTION, s.work))
     await page.locator("#install-card").wait_for(state="visible")
-    await s.sleep(500)
-    await s.spot(page.locator("#install-title"), 10)
-    await s.say("screen")
 
     def section(title: str) -> Locator:
         return page.locator(".install-section", has=page.locator("h3", has_text=title))
 
     await s.spot(section("Keys it needs"), 8)
-    await s.say("keys")
+    await s.say("screen")
     await s.spot(section("Documents it asks you for"), 8)
     await s.say("docs")
     await s.spot(section("Skills"), 8)
@@ -159,9 +155,9 @@ async def run(s: Studio) -> None:
     await item.wait_for(state="visible")
     await s.spot(item, 8)
     await s.say("installed")
-    await s.quiet()
 
-    await s.chapter("3 · Give it documents")
+    await s.chapter("3 · Give it your documents")
+    await s.spot(None)
     await s.click(item.locator("button", has_text="Documents"))
     await page.locator("#knowledge-card").wait_for(state="visible")
     await s.spot(page.locator("#knowledge-slots"), 8)
@@ -174,7 +170,7 @@ async def run(s: Studio) -> None:
             ".filter(button => button.textContent.includes('Use the sample')).length < left",
             arg=left,
         )
-        await s.sleep(500)
+        await s.sleep(300)
     await s.say("indexed")
     await s.spot(None)
     await s.quiet()
@@ -182,40 +178,57 @@ async def run(s: Studio) -> None:
     if await use.count():
         await s.click(use)
 
-    await s.chapter("4 · Give it a job")
+    await s.chapter("4 · Get an answer you can check")
     await s.click(page.locator(view("chat")))
-    await s.say("job", 1600)
+    await s.say("job", 600)
     await s.click(page.locator("#message"))
     await s.type(page.locator("#message"), EMAIL, 16)
-    await s.sleep(400)
     await s.click(page.locator("#send"))
-    await s.quiet()
     reply = page.locator("#messages .message-assistant").last
     await reply.wait_for(state="visible")
-    await s.spot(reply, 8)
     await s.say("skill")
     citations = reply.locator(".citations")
     await citations.wait_for(state="visible", timeout=60_000)
+    await s.spot(reply, 8)
+    await s.say("answer")
+    await s.spot(citations, 8)
+    await s.say("cite")
+    await s.click(citations.locator("summary").first)
     await s.sleep(300)
+    # The passage opens inside the spotlight, which is drawn again around all of it.
+    await s.spot(citations, 8)
+    await s.thumbnail()
+    await s.say("passage")
+    await s.sleep(900)
     await s.spot(reply.locator(".message-meta"), 6)
     await s.say("meta")
-    await s.spot(citations, 8)
-    await s.say("cite", 3000)
-    await s.click(citations.locator("summary").first)
-    await s.say("open")
-    await s.sleep(600)
     await s.spot(None)
     await s.quiet()
+
     await s.chapter(None)
+    await s.tell(
+        {
+            "kicker": "Recap",
+            "title": "That's lesson one",
+            "mark": "",
+            "points": RECAP,
+            "checks": True,
+            "picture": "wink",
+        },
+        "recap",
+        500,
+        ["The AI you choose", "your own documents", "answers with"],
+    )
     await s.card(
         {
-            "kicker": "Next lessons",
-            "title": "Tools · Apps · bailey check",
-            "sub": "Tools that ask before they act, apps that run a crew, and checking a solution from your terminal.",
-        },
-        500,
+            "kicker": "Your turn",
+            "title": "uvx bailey",
+            "sub": "Free and open source · sigrix.io/open-source/bailey",
+            "picture": "hello",
+        }
     )
-    await s.voice("end", 900)
+    # Held long enough for YouTube's end screen, which takes the video's last 5 to 20 seconds.
+    await s.voice("end", 3000)
 
 
 LESSON = Lesson(
@@ -223,10 +236,15 @@ LESSON = Lesson(
     title={
         "kicker": "Bailey · Lesson 1",
         "title": "Your first solution",
-        "sub": "Choose your AI, install a solution, and give it a real job.",
+        "sub": "An AI assistant on your own computer, with your own key",
+        "picture": "hello",
     },
     narration=NARRATION,
     run=run,
+    setup=scripted_bailey.closer,
     app=scripted_bailey.app(REPLIES),
     mark=scripted_bailey.mark(),
+    # Its YouTube cut's thumbnail (``record --youtube``), under the title card's kicker.
+    thumbnail={"title": "AI that shows *its sources*", "picture": "hello", "brand": "Bailey"},
+    **scripted_bailey.STUDIO,
 )

@@ -50,6 +50,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from pageant.apps import Command
+from pageant.music import Seeded
 
 if TYPE_CHECKING:
     from pageant.studio import Mark, Studio
@@ -230,6 +231,49 @@ def mark() -> Mark:
     return Mark("/static/icon.svg", ICON)
 
 
+#: Rix, Sigrix's mascot, on a lesson's cards and its YouTube thumbnail: a pose each, drawn still.
+PICTURES = {pose: REPO / "lessons" / "pictures" / f"rix-{pose}.svg" for pose in ("hello", "wink")}
+#: What a lesson asks of the studio beside its own steps: the camera, up to twice as large on what a spotlight
+#: shows, since the page's text is small on a phone; the chapter label down a few seconds after its chapter
+#: starts; a music bed of the lesson's own; Rix; and "uvx" and "sigrix.io" said as people say them.
+STUDIO: dict[str, Any] = {
+    "zoom": 2.0,
+    "label_seconds": 4.0,
+    "music": Seeded(),
+    "pictures": PICTURES,
+    "pronounce": {"sigrix.io": "sigrix dot I O", "uvx": "U V X"},
+}
+
+
+def allow_card_pictures(headers: Sequence[tuple[bytes, bytes]]) -> tuple[tuple[bytes, bytes], ...]:
+    """Bailey's response headers, for a recording alone: its policy also lets the page draw a ``data:`` picture.
+
+    A card's picture reaches the page as a ``data:`` address (Pageant's ``Lesson.pictures``), which Bailey's own
+    policy refuses, as it should. Nothing else in the policy changes, and Bailey itself is not changed at all.
+    """
+
+    allowed = tuple(
+        (
+            name,
+            value.replace(b"img-src 'self'", b"img-src 'self' data:") if name == b"content-security-policy" else value,
+        )
+        for name, value in headers
+    )
+    if allowed == tuple(headers):
+        raise RuntimeError("Bailey's content security policy no longer reads img-src 'self', so no card can show Rix.")
+    return allowed
+
+
+#: How much larger than life a lesson films the page, as a person presses Ctrl and + in their browser.
+CLOSER = 1.4
+
+
+async def closer(s: Studio) -> None:
+    """Bailey's page drawn larger, so its text is read on a phone; the cards and captions keep their size."""
+
+    await s.page.evaluate("zoom => { document.body.style.zoom = zoom; }", CLOSER)
+
+
 async def provider_chosen(s: Studio) -> None:
     """A lesson's setup for where lesson 1 left off: Anthropic chosen, a made-up key saved, on Assistants."""
 
@@ -269,6 +313,7 @@ def main() -> int:
         return app_state(*args, **kwargs)
 
     server.AppState = scripted_state
+    server.SECURITY_HEADERS = allow_card_pictures(server.SECURITY_HEADERS)
     server.open_keys = keys_named_from(Path.cwd(), server.open_keys)
     return server.serve(port=int(sys.argv[2]) if len(sys.argv) > 2 else 0, open_browser=False)
 
