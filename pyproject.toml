@@ -62,6 +62,13 @@ dependencies = [
     # Forwards an app's four Postern verbs to its runner (bailey.apps); the provider SDKs
     # above already bring it, and the proxy names it rather than lean on them.
     "httpx>=0.28,<1",
+    # Not one of Bailey's own: FastMCP's client extra brings py-key-value's file store, which
+    # brings aiofile and caio, and Bailey imports neither. caio 1.0 has no wheel for Linux with
+    # glibc older than 2.34, so an installer there would compile it, which needs Rust. Below 1.0
+    # it has a pure-Python wheel, and the installer takes aiofile 3.13 with it. Drop this, and
+    # the ignore in .github/dependabot.yml, once caio has a wheel for glibc 2.28 or nothing
+    # here brings it in; scripts/check_wheels.py says whether an install still needs no build.
+    "caio<1; sys_platform == 'linux'",
 ]
 
 [project.optional-dependencies]
