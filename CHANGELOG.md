@@ -21,6 +21,10 @@ described in `VERSIONING.md`.
   so there an install tried to compile it and failed without Rust. On Linux, Bailey now holds it
   below 1.0. The published 0.1.3 still picks 1.0: until the next release,
   `uvx --with "caio<1" bailey` starts it.
+- The package's summary, which PyPI shows, no longer says that Bailey ships only `bailey doctor`:
+  it is the README's opening line. `CONTRIBUTING.md`, `SECURITY.md`, the issue forms and the
+  package's docstring say what Bailey is today too, and `SECURITY.md` now says that a small
+  collection of documents reaches your AI provider whole.
 
 ## [0.1.3] — 2026-11-07
 
