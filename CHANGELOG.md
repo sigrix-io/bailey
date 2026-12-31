@@ -14,6 +14,14 @@ described in `VERSIONING.md`.
   published, and the image, which waits for a run that succeeds, was built only once the failed
   job had run again.
 
+### Fixed
+
+- `uvx`, `pipx` and `pip` install Bailey again on Linux with glibc 2.28 to 2.33, such as Ubuntu
+  20.04, Debian 11 or RHEL 8. `caio` 1.0, which FastMCP's client brings in, has no wheel for them,
+  so there an install tried to compile it and failed without Rust. On Linux, Bailey now holds it
+  below 1.0. The published 0.1.3 still picks 1.0: until the next release,
+  `uvx --with "caio<1" bailey` starts it.
+
 ## [0.1.3] — 2026-11-07
 
 A fix release. Ctrl+C or a terminate signal that came at the wrong moment could be lost, and
