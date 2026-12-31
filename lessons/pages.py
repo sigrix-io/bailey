@@ -24,7 +24,7 @@ FIRST_SOLUTION = Page(
     folder="bailey-lesson-01-first-solution",
     tags=TAGS,
     slug="bailey-lesson-1-your-first-solution",
-    youtube_url="https://www.youtube.com/watch?v=OWB-Dw8namc",
+    youtube_url="https://www.youtube.com/watch?v=ExnsdT0_IV0",
     title="Bailey lesson 1: your first solution",
     summary=(
         "Choose your AI, install a ready-made solution and give it a real job: answers from your own "
