@@ -16,9 +16,9 @@
 # checkout in ci.yml, where scripts/check_launch.py opens the app in it before anything ships.
 # Each base is pinned by digest, and Dependabot moves the pins.
 
-FROM node:26-trixie-slim@sha256:e6bedef217677b276c591795e169840edd9096dbf13f29df8ef8d1856b8820bc AS node
+FROM node:26-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS node
 
-FROM python:3.13-slim-trixie@sha256:ae14d4ce8771606477a81446e7ef429edd6762305fc50c84507c1041fa8285d1
+FROM python:3.15-slim-trixie@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a
 
 LABEL org.opencontainers.image.title="Bailey" \
       org.opencontainers.image.description="An open-source AI assistant that runs ready-made solutions, with your own AI key." \
