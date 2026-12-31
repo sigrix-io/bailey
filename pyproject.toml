@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling>=1.27"]
+requires = ["hatchling>=1.33.0"]
 build-backend = "hatchling.build"
 
 [project]
@@ -45,23 +45,23 @@ classifiers = [
 # Python 3.12, so Python 3.11 takes 2.4.6, the last numpy that installs there; what
 # the search uses of numpy is the same in both, and CI runs the suite on each.
 dependencies = [
-    "starlette>=1.10,<2",
-    "uvicorn>=0.54",
+    "starlette>=1.11.2,<2",
+    "uvicorn>=0.58.0",
     "keyring>=25.7",
-    "cryptography>=45",
-    "pydantic-ai-slim[anthropic,openai,mcp]==2.68.0",
-    "anthropic==2.8.0",
-    "openai==3.51.0",
-    "fastmcp-slim==4.2.0",
-    "mcp==2.3.0",
-    "markitdown[pdf,docx]==0.1.9",
-    "fastembed==0.9.1",
+    "cryptography>=51.0.1",
+    "pydantic-ai-slim[anthropic,openai,mcp]==2.85.0",
+    "anthropic==2.25.0",
+    "openai==3.76.1",
+    "fastmcp-slim==4.2.11",
+    "mcp==2.4.1",
+    "markitdown[pdf,docx]==0.1.10",
+    "fastembed==0.10.0",
     "onnxruntime==1.32.0",
     "numpy==2.5.4; python_version >= '3.12'",
     "numpy==2.4.6; python_version < '3.12'",
     # Forwards an app's four Postern verbs to its runner (bailey.apps); the provider SDKs
     # above already bring it, and the proxy names it rather than lean on them.
-    "httpx>=0.28,<1",
+    "httpx>=0.29.0,<1",
     # Not one of Bailey's own: FastMCP's client extra brings py-key-value's file store, which
     # brings aiofile and caio, and Bailey imports neither. caio 1.0 has no wheel for Linux with
     # glibc older than 2.34, so an installer there would compile it, which needs Rust. Below 1.0
@@ -73,18 +73,18 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-    "pytest>=8",
-    "ruff>=0.6",
-    "mypy==2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+    "mypy==2.5.0",
     # Validates the solution format's schema and its case table in the tests.
-    "jsonschema>=4.23",
+    "jsonschema>=4.26.0",
     # Starlette's TestClient, which drives the app in the tests.
-    "httpx2>=2.16",
+    "httpx2>=2.18.4",
     # The runner an app's environment gets, and what its execution layer imports, so the
     # tests run a real runner. Never a dependency of Bailey itself (bailey.apps).
-    "sigrix-runtime==0.4.0",
-    "pyyaml>=6.0",
-    "python-dotenv>=1.2",
+    "sigrix-runtime==0.5.0",
+    "pyyaml>=6.0.5",
+    "python-dotenv>=1.2.5",
 ]
 
 [project.scripts]
