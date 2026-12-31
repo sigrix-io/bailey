@@ -23,11 +23,8 @@ from playwright.async_api import Locator
 HERE = Path(__file__).resolve().parent
 SOLUTION = HERE / "solutions" / "harbour-mail-desk"
 
-ANNIE = (
-    "Find Annie's email about returning her novel, and save a draft reply: yes, she can send it back, "
-    "and we will email her a prepaid return label."
-)
-OMAR = "Now find Omar's email about delivery to Leeds, and save a draft: UK delivery takes 2 to 4 business days."
+ANNIE = "Find Annie's email about returning her novel, and save a draft reply: yes, with a prepaid return label."
+OMAR = "Now find Omar's email about delivery to Leeds, and save a draft: 2 to 4 business days."
 ANNIE_DRAFT = (
     "Hi Annie,\n\nThank you for writing. Yes, you can send the novel back: we will email you a prepaid "
     "return label today.\n\nThe team at Harbour Lane Books"
@@ -36,34 +33,35 @@ OMAR_DRAFT = (
     "Hi Omar,\n\nThank you for asking. UK delivery takes 2 to 4 business days.\n\nThe team at Harbour Lane Books"
 )
 
+#: What the opening card says the lesson covers, and what the closing one ticks off (see first_solution.py).
+LEARN = ["See what each tool may do", "Let it ask you first", "Allow it once, or always", "Take an always back"]
+RECAP = ["What each tool may do", "Your yes: once, or always", "An always you can take back"]
+
 #: Everything the lesson says, in one place (see first_solution.py).
 NARRATION = {
-    "title": {"text": "Bailey, lesson two: tools that ask before they act."},
-    "install": {
-        "text": "This assistant works in the shop's mailbox, through a tool server. Install it as before.",
+    "learn": {
+        "text": "Bailey, lesson two. See what each tool may do, let it ask you first, allow it once or always, "
+        "and take an always back."
     },
-    "server": {
-        "text": "Its tools come from an MCP server. The install screen says how that server starts…",
-        "spoken": "Its tools come from an MCP server. The install screen says how that server starts,",
+    "install": {
+        "text": "This assistant works in a shop's mailbox. Install it from a ZIP file, as before.",
+        "spoken": "This assistant works in a shop's mailbox. Install it from a zip file, as before.",
     },
     "kinds": {
-        "text": "…which tools only read, and run without asking, and which change something, and ask you first.",
-        "spoken": "which tools only read, and run without asking, and which change something, and ask you first.",
+        "text": "The install screen lists its tools. Searching only reads, so it just runs. Saving a draft changes "
+        "something, so it asks you first."
     },
-    "key": {"text": "The server needs a key of its own. Bailey keeps it with your keys, and only that server sees it."},
+    "key": {"text": "The mailbox needs a key of its own, and only this tool server gets it."},
     "notice": {"text": "A tool server is a program on your computer, so install solutions from people you trust."},
-    "job": {"text": "Now ask it to answer a customer, and to save the reply as a draft."},
-    "read": {
-        "text": "Searching only reads, so it ran without asking. Saving a draft changes the mailbox, so it waits."
-    },
-    "ask": {
-        "text": "Bailey asks first, and shows exactly what the tool will do: once, always for this assistant, or no."
-    },
-    "allowed": {"text": "Allowed once, it ran this time only. Every tool used is listed above the answer."},
-    "always": {"text": "Always for this assistant, and it won't ask about this tool again."},
-    "grants": {"text": "Every tool you allowed always is listed in Settings."},
-    "again": {"text": "Ask again, and it asks before it runs once more."},
-    "end": {"text": "That's lesson two. Next: apps that run a crew, and checking a solution from your terminal."},
+    "job": {"text": "Now ask it to find a customer's email, and draft the reply."},
+    "read": {"text": "It searched without asking. Saving the draft waits for you."},
+    "ask": {"text": "Here is exactly what it wants to do. Allow it once, always for this assistant, or say no."},
+    "allowed": {"text": "Allowed once, it ran this time only. Every tool it used is listed above the answer."},
+    "always": {"text": "The next one asks again. Say always, and it stops asking about this tool."},
+    "grants": {"text": "Changed your mind? Every tool you allowed always is listed in Settings."},
+    "again": {"text": "Press Ask again, and it asks before it runs once more."},
+    "recap": {"text": "What each tool may do, your yes, once or always, and an always you can take back."},
+    "end": {"text": "Start yours with one command: uvx bailey. Next, lesson three: apps that run a crew."},
 }
 
 #: The scripted answers: each searches the mailbox, then saves the draft, which asks first.
@@ -121,9 +119,9 @@ async def ask_and_wait(s: Studio, message: str) -> Locator:
 
 async def run(s: Studio) -> None:
     page = s.page
-    await s.sleep(600)
-    await s.voice("title", 300)
-    await s.card(None, 700)
+    await scripted_bailey.opening(
+        s, LEARN, ["See what each tool", "let it ask", "allow it once", "take an always back"]
+    )
 
     await s.chapter("1 · What its tools can do")
     await s.spot(page.locator(".install-from"), 8)
@@ -132,20 +130,17 @@ async def run(s: Studio) -> None:
         await s.click(page.locator("label[for=install-zip]"))
     await (await chosen.value).set_files(zipped(SOLUTION, s.work))
     await page.locator("#install-card").wait_for(state="visible")
-    await s.sleep(500)
 
     def section(title: str) -> Locator:
         return page.locator(".install-section", has=page.locator("h3", has_text=title))
 
     await s.spot(section("Tools").locator(".tool-server"), 8)
-    await s.say("server")
-    await s.spot(section("Tools").locator(".tool-list"), 8)
     await s.say("kinds")
     await s.spot(page.locator(".install-key"), 8)
-    await s.say("key", 2600)
+    await s.say("key", 900)
     await s.click(page.locator("input[data-variable=HARBOUR_MAIL_KEY]"))
-    await s.type(page.locator("input[data-variable=HARBOUR_MAIL_KEY]"), "a-made-up-mailbox-key", 18)
-    await s.sleep(1200)
+    await s.type(page.locator("input[data-variable=HARBOUR_MAIL_KEY]"), "a-made-up-mailbox-key", 16)
+    await s.sleep(900)
     await s.spot(None)
     await s.quiet()
     await s.click(page.locator("#install-confirm"))
@@ -163,12 +158,15 @@ async def run(s: Studio) -> None:
 
     await s.chapter("2 · It asks first")
     await s.click(page.locator(view("chat")))
-    await s.say("job", 1600)
+    await s.say("job", 900)
     reply = await ask_and_wait(s, ANNIE)
     await s.spot(reply.locator(".message-tools"), 6)
     await s.say("read")
-    await s.spot(page.locator("#question"), 8)
+    await s.spot(page.locator("#question"), 8, zoom=1)
+    await scripted_bailey.thumbnail_of(s, page.locator("#question"))
     await s.say("ask")
+    # The question goes once it is answered, so the spotlight on it goes first.
+    await s.spot(None)
     await s.click(page.locator("#question button", has_text="Allow once"))
     await (
         page.locator("#messages .message-assistant")
@@ -185,6 +183,7 @@ async def run(s: Studio) -> None:
     await ask_and_wait(s, OMAR)
     await s.spot(page.locator("#question"), 8)
     await s.say("always", 1800)
+    await s.spot(None)
     await s.click(page.locator("#question button", has_text="Always for this assistant"))
     await (
         page.locator("#messages .message-assistant")
@@ -198,24 +197,20 @@ async def run(s: Studio) -> None:
     await page.locator("#grant-list .grant").first.wait_for(state="visible")
     await s.spot(page.locator("#grants-card"), 8)
     await s.say("grants")
-    await s.spot(page.locator("#grant-list .grant").first, 6)
     await s.say("again", 2200)
     await s.click(page.locator("#grant-list button", has_text="Ask again"))
     await page.wait_for_function("() => document.querySelector('#grants-status').textContent.includes('asks again')")
     await s.spot(page.locator("#grants-card"), 8)
-    await s.sleep(2000)
+    await s.sleep(1500)
     await s.spot(None)
     await s.quiet()
-    await s.chapter(None)
-    await s.card(
-        {
-            "kicker": "Next lessons",
-            "title": "Apps · bailey check",
-            "sub": "Apps that run a crew, and checking a solution from your terminal.",
-        },
-        500,
+    await scripted_bailey.ending(
+        s,
+        "That's lesson two",
+        RECAP,
+        ["What each tool", "your yes", "an always you"],
+        scripted_bailey.GET_BAILEY,
     )
-    await s.voice("end", 900)
 
 
 LESSON = Lesson(
@@ -223,12 +218,15 @@ LESSON = Lesson(
     title={
         "kicker": "Bailey · Lesson 2",
         "title": "Tools that ask before they act",
-        "sub": "What a solution's tools may do, which ask first, and how you answer.",
+        "sub": "What your assistant's tools may do, and which ask you first",
+        "picture": "hello",
     },
     narration=NARRATION,
     run=run,
     app=scripted_bailey.app(REPLIES),
     mark=scripted_bailey.mark(),
-    setup=scripted_bailey.provider_chosen,
+    setup=scripted_bailey.picked_up,
     commands={"harbour-mail": (HERE / "harbour_mail.py",)},
+    thumbnail={"title": "AI that *asks first*", "brand": "Bailey"},
+    **scripted_bailey.STUDIO,
 )

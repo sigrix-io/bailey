@@ -54,6 +54,7 @@ from pageant.music import Seeded
 
 if TYPE_CHECKING:
     from pageant.studio import Mark, Studio
+    from playwright.async_api import Locator
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(REPO / "tests"), str(REPO / "src")]
@@ -268,10 +269,59 @@ def allow_card_pictures(headers: Sequence[tuple[bytes, bytes]]) -> tuple[tuple[b
 CLOSER = 1.4
 
 
-async def closer(s: Studio) -> None:
-    """Bailey's page drawn larger, so its text is read on a phone; the cards and captions keep their size."""
+async def closer(s: Studio, by: float = CLOSER) -> None:
+    """The page drawn larger, so its text is read on a phone; the cards and captions keep their size."""
 
-    await s.page.evaluate("zoom => { document.body.style.zoom = zoom; }", CLOSER)
+    await s.page.evaluate("zoom => { document.body.style.zoom = zoom; }", by)
+
+
+async def opening(s: Studio, learn: Sequence[str], at: Sequence[str]) -> None:
+    """The title card with what the lesson covers, each point up as the ``learn`` line reaches its phrase in ``at``."""
+
+    await s.sleep(400)
+    await s.tell({**s.lesson.title, "points": list(learn)}, "learn", 500, at)
+    await s.card(None, 600)
+
+
+async def ending(s: Studio, title: str, recap: Sequence[str], at: Sequence[str], sub: str) -> None:
+    """What the lesson showed, ticked off as the ``recap`` line names it, then the command that starts Bailey.
+
+    The last card is held long enough for YouTube's end screen, which takes a video's last 5 to 20 seconds.
+    """
+
+    await s.chapter(None)
+    card = {"kicker": "Recap", "title": title, "mark": "", "points": list(recap), "checks": True, "picture": "wink"}
+    await s.tell(card, "recap", 500, at)
+    await s.card({"kicker": "Your turn", "title": "uvx bailey", "sub": sub, "picture": "hello"})
+    await s.voice("end", 3000)
+
+
+async def thumbnail_of(s: Studio, part: Locator, margin: float = 16) -> None:
+    """The YouTube thumbnail's picture, cropped to ``part`` of the page: one too small in the whole frame to be read.
+
+    For a part the camera has not moved in on (``spot(..., zoom=1)``), so its place on the page is its place in the frame.
+    """
+
+    from pageant.mixdown import ffmpeg
+    from pageant.studio import THUMBNAIL_SHOT
+
+    await s.thumbnail()
+    shot, whole = s.work / THUMBNAIL_SHOT, s.work / "thumbnail-whole.jpg"
+    box, screen = await part.bounding_box(), s.page.viewport_size
+    if not shot.is_file() or box is None or screen is None:
+        return  # a rehearsal, or a recording with its captions drawn in, takes no thumbnail
+    # The thumbnail's page lets the picture's right edge run off the frame, so there is more margin there.
+    left, top = max(0.0, box["x"] - margin), max(0.0, box["y"] - margin)
+    right = min(screen["width"], box["x"] + box["width"] + 3 * margin)
+    bottom = min(screen["height"], box["y"] + box["height"] + margin)
+    across, down = screen["width"], screen["height"]
+    crop = f"crop=iw*{(right - left) / across}:ih*{(bottom - top) / down}:iw*{left / across}:ih*{top / down}"
+    shot.replace(whole)
+    ffmpeg("-i", str(whole), "-vf", crop, "-q:v", "2", str(shot))
+
+
+#: The line under "uvx bailey" on a lesson's last card.
+GET_BAILEY = "Free and open source · sigrix.io/open-source/bailey"
 
 
 async def provider_chosen(s: Studio) -> None:
@@ -286,6 +336,13 @@ async def provider_chosen(s: Studio) -> None:
     await page.locator("#key-form button[type=submit]").click()
     await page.wait_for_function("() => document.querySelector('#key-status').textContent.trim().length > 0")
     await page.locator('.nav-item[data-view="assistants"]').click()
+
+
+async def picked_up(s: Studio) -> None:
+    """Where lesson 1 left off, with the page drawn larger."""
+
+    await provider_chosen(s)
+    await closer(s)
 
 
 def main() -> int:

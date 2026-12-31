@@ -8,8 +8,9 @@ described in `VERSIONING.md`.
 
 ### Changed
 
-- Lesson 1 is recorded again, on 0.1.3: the page is drawn larger and the camera moves in on what is
-  spoken about, it opens the passage an answer cites, and it ends on the command that starts Bailey.
+- The four lessons are recorded again, on 0.1.3: the page is drawn larger and the camera moves in on
+  what is spoken about, and each opens on what it covers and ends on the command that starts Bailey.
+  Lesson 1 also opens the passage an answer cites.
   Only a recording's Bailey lets its page draw a card's picture; the shipped policy is unchanged.
 - The release waits up to twenty minutes, not ten, for PyPI's index to serve the version it
   uploaded, twice the ten minutes PyPI lets the index be cached for. On 0.1.3's release one runner

@@ -101,14 +101,9 @@ async def run(s: Studio) -> None:
     def view(name: str) -> str:
         return f'.nav-item[data-view="{name}"]'
 
-    await s.sleep(400)
-    await s.tell(
-        {**LESSON.title, "points": LEARN},
-        "learn",
-        500,
-        ["Choose your AI", "install a solution", "give it your documents", "get an answer"],
+    await scripted_bailey.opening(
+        s, LEARN, ["Choose your AI", "install a solution", "give it your documents", "get an answer"]
     )
-    await s.card(None, 600)
 
     await s.chapter("Meet Bailey")
     await s.say("nav", 3600)
@@ -205,30 +200,13 @@ async def run(s: Studio) -> None:
     await s.spot(None)
     await s.quiet()
 
-    await s.chapter(None)
-    await s.tell(
-        {
-            "kicker": "Recap",
-            "title": "That's lesson one",
-            "mark": "",
-            "points": RECAP,
-            "checks": True,
-            "picture": "wink",
-        },
-        "recap",
-        500,
+    await scripted_bailey.ending(
+        s,
+        "That's lesson one",
+        RECAP,
         ["The AI you choose", "your own documents", "answers with"],
+        scripted_bailey.GET_BAILEY,
     )
-    await s.card(
-        {
-            "kicker": "Your turn",
-            "title": "uvx bailey",
-            "sub": "Free and open source · sigrix.io/open-source/bailey",
-            "picture": "hello",
-        }
-    )
-    # Held long enough for YouTube's end screen, which takes the video's last 5 to 20 seconds.
-    await s.voice("end", 3000)
 
 
 LESSON = Lesson(

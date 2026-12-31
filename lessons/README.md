@@ -106,9 +106,9 @@ Copy the lesson nearest to the new one. Its parts:
   it, holding until the voice ends; `voice(key)` speaks over a card; `spot(locator)` dims the
   page around one part of it; `click`, `type`, `chapter`, `card`, `quiet` and `sleep`.
 
-`first_solution.py` is the one to copy: `scripted_bailey.STUDIO` gives it the camera that moves in on a spotlight,
-music of its own and Rix, Sigrix's mascot, on its cards (`lessons/pictures/`); it opens on what the lesson covers, and
-ends on a recap and the command that starts Bailey. A card's picture is a `data:` address, which Bailey's content
+What the lessons share is in `scripted_bailey.py`. `STUDIO` gives each the camera that moves in on a spotlight, music
+of its own and Rix, Sigrix's mascot, on its cards (`lessons/pictures/`). `opening` shows what the lesson covers, and
+`ending` a recap and the command that starts Bailey. `closer` draws the page larger, so its text is read on a phone. A card's picture is a `data:` address, which Bailey's content
 security policy refuses, so the recording's Bailey, and no other, allows one (`allow_card_pictures`).
 
 A chapter starts at each `chapter(title)`. YouTube shows chapters only when the first starts at
