@@ -8,9 +8,8 @@ contact_links:
     url: https://github.com/sigrix-io/bailey/security/policy
     about: >-
       Do not open a public issue. Email security@sigrix.io, acknowledged within
-      three working days. SECURITY.md also lists the rules the assistant is
-      being built to; a report that one is broken is welcome from the first
-      version that carries it.
+      three working days. SECURITY.md also lists the rules Bailey is built to;
+      a report that one is broken is welcome.
   - name: Raise a code of conduct concern
     url: https://github.com/sigrix-io/bailey/blob/main/CODE_OF_CONDUCT.md
     about: >-
