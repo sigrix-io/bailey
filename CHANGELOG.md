@@ -8,6 +8,9 @@ described in `VERSIONING.md`.
 
 ### Changed
 
+- Apps run on `sigrix-runtime` 0.5.0. Its `serper_search` tool is gone, and the runner refuses an
+  app whose agents still list it: `web_search` takes its place. Each app's environment is built
+  again, once, for the new runner.
 - The four lessons are recorded again, on 0.1.3: the page is drawn larger and the camera moves in on
   what is spoken about, and each opens on what it covers and ends on the command that starts Bailey.
   Lesson 1 also opens the passage an answer cites.
