@@ -36,27 +36,34 @@ NEWSLETTER = (
     "See you in the shop,\nThe team at Harbour Lane Books"
 )
 
+#: What the opening card says the lesson covers, and what the closing one ticks off (see first_solution.py).
+LEARN = ["Install an app", "Set it up once", "Give it your notes", "Watch its crew work"]
+RECAP = ["An app, installed like any solution", "Set up once", "A crew of agents, on your own key"]
+
 #: Everything the lesson says, in one place (see first_solution.py).
 NARRATION = {
-    "title": {"text": "Bailey, lesson three: apps that run a crew."},
+    "learn": {
+        "text": "Bailey, lesson three. Install an app, set it up once, give it your notes, and watch its crew of "
+        "AI agents work."
+    },
     "install": {"text": "Some solutions bring an app: a small program whose crew of AI agents shares one job."},
-    "apps": {"text": "The install screen names each app, and what it needs: an environment of its own, set up once."},
-    "key": {"text": "The app runs on your own AI key, which Bailey hands it from Settings."},
+    "apps": {"text": "The install screen names the app, and what it needs to run."},
+    "key": {"text": "It runs on your own AI key, which Bailey hands it from Settings."},
     "trust": {"text": "An app is a program its seller wrote, so install solutions from people you trust."},
     "prepare": {
-        "text": "Before its first run, Bailey asks to install the app's libraries: about 250 MB, downloaded once.",
-        "spoken": "Before its first run, Bailey asks to install the app's libraries: about 250 megabytes, downloaded once.",
+        "text": "Before its first run, it needs its libraries: about 250 MB, downloaded once.",
+        "spoken": "Before its first run, it needs its libraries: about 250 megabytes, downloaded once.",
     },
-    "installing": {
-        "text": "They install in the background, in a place of their own. A first install takes a few minutes."
-    },
+    "installing": {"text": "A first install takes a few minutes. It's shortened here."},
     "open": {"text": "Once they are in, open the app."},
-    "form": {"text": "The app draws its own form. Give it the week's notes."},
-    "crew": {
-        "text": "Its crew works a step at a time: one agent picks the highlights, the other writes the newsletter."
+    "form": {"text": "This is the app's own form. Give it three lines of notes."},
+    "crew": {"text": "One agent picks the highlights, then the other writes the newsletter."},
+    "result": {"text": "Three lines of notes in, and a newsletter out."},
+    "usage": {"text": "Under it, what the run used, on your own key."},
+    "recap": {"text": "An app, installed like any solution, set up once, and a crew of agents on your own key."},
+    "end": {
+        "text": "Start yours with one command: uvx bailey. Next, lesson four: check a solution before you share it."
     },
-    "result": {"text": "The newsletter, ready to send, and under it what the run used, on your own key."},
-    "end": {"text": "That's lesson three. Next: checking a solution from your terminal."},
 }
 
 #: The crew's scripted answers: each of its two tasks reaches the model as a message.
@@ -87,9 +94,9 @@ def zipped(folder: Path, into: Path) -> Path:
 
 async def run(s: Studio) -> None:
     page = s.page
-    await s.sleep(600)
-    await s.voice("title", 300)
-    await s.card(None, 700)
+    await scripted_bailey.opening(
+        s, LEARN, ["Install an app", "set it up once", "give it your notes", "watch its crew"]
+    )
 
     await s.chapter("1 · An app in a solution")
     await s.spot(page.locator(".install-from"), 8)
@@ -98,7 +105,6 @@ async def run(s: Studio) -> None:
         await s.click(page.locator("label[for=install-zip]"))
     await (await chosen.value).set_files(zipped(SOLUTION, s.work))
     await page.locator("#install-card").wait_for(state="visible")
-    await s.sleep(500)
 
     def section(title: str) -> Locator:
         return page.locator(".install-section", has=page.locator("h3", has_text=title))
@@ -117,16 +123,18 @@ async def run(s: Studio) -> None:
     entry = page.locator("#apps-list .app-entry", has_text="Digest")
     await entry.wait_for(state="visible")
     await s.sleep(400)
-    await s.spot(entry, 8)
-    await s.say("prepare", 4200)
+    # The list, not the entry: Bailey draws the entry anew as its libraries go in, and a spotlight on it would go too.
+    apps = page.locator("#apps-list")
+    await s.spot(apps, 8)
+    await s.say("prepare")
     await s.click(entry.locator("button", has_text="Install its libraries"))
     await entry.filter(has_text="Installing its libraries").wait_for(timeout=30_000)
-    await s.spot(entry, 8)
+    await s.spot(apps, 8)
     await s.say("installing")
     opener = entry.locator("button", has_text="Open")
     await opener.wait_for(state="visible", timeout=120_000)
     await s.spot(opener, 6)
-    await s.say("open", 1800)
+    await s.say("open", 1200)
     await s.click(opener)
     await page.locator("#app-run .run-field-control").first.wait_for(state="visible", timeout=60_000)
     await s.spot(None)
@@ -135,7 +143,7 @@ async def run(s: Studio) -> None:
     await s.chapter("3 · Run its crew")
     field = page.locator("#app-run .run-field").first
     await s.spot(field, 8)
-    await s.say("form", 2400)
+    await s.say("form", 1200)
     control = field.locator(".run-field-control")
     await s.click(control)
     await s.type(control, NOTES, 12)
@@ -143,25 +151,30 @@ async def run(s: Studio) -> None:
     await s.spot(None)
     await s.click(page.locator("#app-run button.run-go"))
     await page.locator("#app-run .run-timeline-entry").first.wait_for(state="visible", timeout=60_000)
-    await s.spot(page.locator("#app-run .run-timeline"), 8)
+    steps = page.locator("#app-run .run-timeline")
+    await s.spot(steps, 8)
     await s.say("crew")
+    # The spotlight is drawn again around the steps as they arrive.
+    await steps.filter(has_text="write_newsletter").wait_for(timeout=120_000)
+    await s.spot(steps, 8)
     result = page.locator("#app-run .run-result-rendered")
     await result.filter(has_text="See you in the shop").wait_for(timeout=120_000)
-    await s.sleep(600)
-    await s.spot(page.locator("#app-run .run-output"), 8)
+    await s.sleep(1200)
+    await s.spot(result, 8)
+    await s.thumbnail()
     await s.say("result")
+    await s.sleep(1500)
+    await s.spot(page.locator("#app-run .run-output").get_by_text("Usage"), 8)
+    await s.say("usage")
     await s.spot(None)
     await s.quiet()
-    await s.chapter(None)
-    await s.card(
-        {
-            "kicker": "Next lesson",
-            "title": "bailey check",
-            "sub": "Checking a solution from your terminal: its examples, run before anyone installs it.",
-        },
-        500,
+    await scripted_bailey.ending(
+        s,
+        "That's lesson three",
+        RECAP,
+        ["An app", "set up once", "a crew of agents"],
+        scripted_bailey.GET_BAILEY,
     )
-    await s.voice("end", 900)
 
 
 LESSON = Lesson(
@@ -169,11 +182,14 @@ LESSON = Lesson(
     title={
         "kicker": "Bailey · Lesson 3",
         "title": "Apps that run a crew",
-        "sub": "A solution's app, set up once, and a run of its crew.",
+        "sub": "Give an app your notes, and its AI agents share the work",
+        "picture": "hello",
     },
     narration=NARRATION,
     run=run,
     app=scripted_bailey.app(REPLIES, app_task_seconds=3.0),
     mark=scripted_bailey.mark(),
-    setup=scripted_bailey.provider_chosen,
+    setup=scripted_bailey.picked_up,
+    thumbnail={"title": "Notes in, *newsletter out*", "picture": "hello", "brand": "Bailey"},
+    **scripted_bailey.STUDIO,
 )

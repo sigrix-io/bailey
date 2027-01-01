@@ -8,6 +8,18 @@ described in `VERSIONING.md`.
 
 ### Changed
 
+- The four lessons are recorded again, on 0.1.3: the page is drawn larger and the camera moves in on
+  what is spoken about, and each opens on what it covers and ends on the command that starts Bailey.
+  Lesson 1 also opens the passage an answer cites.
+  Only a recording's Bailey lets its page draw a card's picture; the shipped policy is unchanged.
+
+## [0.1.4] — 2026-12-31
+
+A fix release. On Linux with glibc older than 2.34, installing Bailey tried to compile one of
+the packages it brings in, and failed without Rust. It installs there again.
+
+### Changed
+
 - The release waits up to twenty minutes, not ten, for PyPI's index to serve the version it
   uploaded, twice the ten minutes PyPI lets the index be cached for. On 0.1.3's release one runner
   was handed the index from before the upload for all ten, so the run failed with the version
@@ -19,8 +31,11 @@ described in `VERSIONING.md`.
 - `uvx`, `pipx` and `pip` install Bailey again on Linux with glibc 2.28 to 2.33, such as Ubuntu
   20.04, Debian 11 or RHEL 8. `caio` 1.0, which FastMCP's client brings in, has no wheel for them,
   so there an install tried to compile it and failed without Rust. On Linux, Bailey now holds it
-  below 1.0. The published 0.1.3 still picks 1.0: until the next release,
-  `uvx --with "caio<1" bailey` starts it.
+  below 1.0.
+- The package's summary, which PyPI shows, no longer says that Bailey ships only `bailey doctor`:
+  it is the README's opening line. `CONTRIBUTING.md`, `SECURITY.md`, the issue forms and the
+  package's docstring say what Bailey is today too, and `SECURITY.md` now says that a small
+  collection of documents reaches your AI provider whole.
 
 ## [0.1.3] — 2026-11-07
 

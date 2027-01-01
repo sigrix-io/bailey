@@ -24,7 +24,7 @@ FIRST_SOLUTION = Page(
     folder="bailey-lesson-01-first-solution",
     tags=TAGS,
     slug="bailey-lesson-1-your-first-solution",
-    youtube_url="https://www.youtube.com/watch?v=OWB-Dw8namc",
+    youtube_url="https://www.youtube.com/watch?v=ExnsdT0_IV0",
     title="Bailey lesson 1: your first solution",
     summary=(
         "Choose your AI, install a ready-made solution and give it a real job: answers from your own "
@@ -34,7 +34,8 @@ FIRST_SOLUTION = Page(
         "## What you will see\n\n"
         "- Choosing an AI provider and adding your own key, which stays on your computer.\n"
         "- Installing a solution from a file, and what the install screen tells you about it.\n"
-        "- Giving it your documents, then a real question it answers from them, citing the passage.\n\n"
+        "- Giving it your documents, then a real question it answers from them, and opening the passage it cites.\n"
+        "- What the answer cost, on your own key.\n\n"
         "It is filmed in Bailey itself. Only the AI's answer is scripted, so the lesson comes out the same "
         "each time it is recorded.\n\n"
         "## Try it yourself\n\n"
